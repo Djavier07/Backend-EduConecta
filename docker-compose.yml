@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: educonecta-db
+    environment:
+      POSTGRES_DB: educonecta
+      POSTGRES_USER: educonecta
+      POSTGRES_PASSWORD: educonecta
+    ports:
+      - "5432:5432"
+    volumes:
+      - educonecta-data:/var/lib/postgresql/data
+      # Los scripts se ejecutan en orden alfabético solo la primera vez que se crea el volumen.
+      - ./db/01_creacion_bd.sql:/docker-entrypoint-initdb.d/01_creacion_bd.sql:ro
+      - ./db/02_funciones_triggers.sql:/docker-entrypoint-initdb.d/02_funciones_triggers.sql:ro
+      - ./db/03_datos_prueba.sql:/docker-entrypoint-initdb.d/03_datos_prueba.sql:ro
+
+volumes:
+  educonecta-data:
